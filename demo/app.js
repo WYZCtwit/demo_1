@@ -109,11 +109,10 @@ app.post('/api/orders', async (req, res) => {
 // 获取订单详情
 app.get('/api/orders/:id', async (req, res) => {
   try {
-    const orderId = parseInt(req.params.id, 10);
-    console.log('[API] 获取订单详情, id:', orderId, '原始:', req.params.id);
+    const orderId = req.params.id;
 
-    if (isNaN(orderId) || orderId <= 0) {
-      console.error('[API] 无效的订单ID:', req.params.id);
+    if (!orderId) {
+      console.error('[API] 无效的订单ID:', orderId);
       return res.status(400).json({
         error: '无效的订单ID',
         code: 'INVALID_ORDER_ID'

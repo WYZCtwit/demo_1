@@ -28,3 +28,4 @@ Thumbs.db
 *.key
 credentials.json
 .vercel
+.env*.local

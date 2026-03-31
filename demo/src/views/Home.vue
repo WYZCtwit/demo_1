@@ -67,18 +67,7 @@
       </div>
     </main>
 
-    <!-- 底部统计 -->
-    <footer class="stats-footer animate-fade-in-up stagger-2">
-      <div class="stat-item">
-        <span class="stat-num">128</span>
-        <span class="stat-desc">今日订单</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-num">45</span>
-        <span class="stat-desc">待接单</span>
-      </div>
-    </footer>
+
   </div>
 </template>
 
@@ -262,37 +251,5 @@ const handleAccept = () => {
   text-decoration-color: var(--primary-600);
 }
 
-/* 底部统计 */
-.stats-footer {
-  margin-top: var(--space-8);
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  color: var(--slate-800);
-}
 
-.stat-item {
-  text-align: center;
-}
-
-.stat-num {
-  display: block;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.stat-desc {
-  font-size: 12px;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.stat-divider {
-  width: 1px;
-  height: 24px;
-  background: rgba(0,0,0,0.1);
-}
 </style>

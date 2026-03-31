@@ -41,48 +41,40 @@ export const orderApi = {
   // 获取待接订单列表
   getList: (params) => api.get('/orders', { params }),
 
-  // 获取订单详情 - 确保 orderId 类型正确
+  // 获取订单详情
   getDetail: (id) => {
-    // 确保 id 为数字类型
-    const numericId = typeof id === 'string' ? parseInt(id, 10) : id;
-
-    if (isNaN(numericId) || numericId <= 0) {
+    if (!id) {
       console.error('[orderApi.getDetail] 无效的订单ID:', id);
       return Promise.reject(new Error('无效的订单ID'));
     }
-
-    console.log('[orderApi.getDetail] 请求订单详情, id:', numericId, '原始:', id);
-    return api.get(`/orders/${numericId}`);
+    return api.get(`/orders/${id}`);
   },
 
   // 接单
   accept: (id, data) => {
-    const numericId = typeof id === 'string' ? parseInt(id, 10) : id;
-    if (isNaN(numericId) || numericId <= 0) {
+    if (!id) {
       console.error('[orderApi.accept] 无效的订单ID:', id);
       return Promise.reject(new Error('无效的订单ID'));
     }
-    return api.post(`/orders/${numericId}/accept`, data);
+    return api.post(`/orders/${id}/accept`, data);
   },
 
   // 更新订单状态
   updateStatus: (id, data) => {
-    const numericId = typeof id === 'string' ? parseInt(id, 10) : id;
-    if (isNaN(numericId) || numericId <= 0) {
+    if (!id) {
       console.error('[orderApi.updateStatus] 无效的订单ID:', id);
       return Promise.reject(new Error('无效的订单ID'));
     }
-    return api.patch(`/orders/${numericId}/status`, data);
+    return api.patch(`/orders/${id}/status`, data);
   },
 
   // 取消订单
   cancel: (id, data) => {
-    const numericId = typeof id === 'string' ? parseInt(id, 10) : id;
-    if (isNaN(numericId) || numericId <= 0) {
+    if (!id) {
       console.error('[orderApi.cancel] 无效的订单ID:', id);
       return Promise.reject(new Error('无效的订单ID'));
     }
-    return api.post(`/orders/${numericId}/cancel`, data);
+    return api.post(`/orders/${id}/cancel`, data);
   },
 
   // 获取我的发布
