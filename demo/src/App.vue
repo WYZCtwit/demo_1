@@ -4,7 +4,7 @@
     <div class="app-container">
       <div class="main-content">
         <!-- 如果是发布页面，不显示 TabBar 且全屏显示 -->
-        <router-view v-if="isPublishPage"></router-view>
+        <router-view v-if="isFullPage"></router-view>
         
         <!-- 其他页面显示 TabBar -->
         <template v-else>
@@ -25,8 +25,8 @@
         </template>
       </div>
 
-      <TabBar 
-        v-if="!isPublishPage" 
+      <TabBar
+        v-if="!isFullPage"
         :active-tab="activeTab" 
         @change="handleTabChange" 
       />
@@ -71,7 +71,7 @@ const detailMode = ref('accept');
 const orderListRef = ref(null);
 const myOrdersRef = ref(null);
 
-const isPublishPage = computed(() => route.name === 'Publish');
+const isFullPage = computed(() => ['Publish', 'Admin', 'Status', 'OrderDetail'].includes(route.name));
 
 // 提供 Toast 方法给子组件
 provide('toast', {

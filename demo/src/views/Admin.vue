@@ -28,14 +28,6 @@
           <div class="stat-label">总订单数</div>
         </div>
         <div class="stat-card">
-          <div class="stat-value">{{ stats.today }}</div>
-          <div class="stat-label">今日订单</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">{{ stats.pending }}</div>
-          <div class="stat-label">待接单</div>
-        </div>
-        <div class="stat-card">
           <div class="stat-value">{{ stats.completed }}</div>
           <div class="stat-label">已完成</div>
         </div>
